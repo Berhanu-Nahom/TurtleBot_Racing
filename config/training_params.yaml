@@ -1,0 +1,49 @@
+# Training Configuration
+training:
+  episodes: 1000
+  epsilon_start: 1.0
+  epsilon_decay: 0.995
+  epsilon_min: 0.05
+  learning_rate: 0.001
+  gamma: 0.99  # Discount factor
+  max_steps_per_episode: 500
+  save_interval: 50  # Save model every N episodes
+
+# Neural Network Configuration
+network:
+  input_dim: 24  # Number of laser scan sectors
+  hidden_dim: 64
+  output_dim: 3  # Number of actions (forward, left, right)
+
+# Environment Configuration
+environment:
+  collision_threshold: 0.15  # meters
+  max_range: 3.5  # meters
+  scan_downsample: 15  # Take every Nth scan point
+
+# Action Configuration
+actions:
+  forward:
+    linear_x: 0.15
+    angular_z: 0.0
+  left:
+    linear_x: 0.05
+    angular_z: 0.5
+  right:
+    linear_x: 0.05
+    angular_z: -0.5
+
+# Reward Configuration
+rewards:
+  collision_penalty: -100
+  forward_reward: 5
+  turn_reward: 0.1
+  goal_reached: 100  # For future use with goal-based tasks
+
+# Task Configuration (Square and Circle racing)
+tasks:
+  square:
+    side_length: 1.0  # meters
+    turn_angle: 90  # degrees
+  circle:
+    radius: 0.5  # meters
